@@ -12,13 +12,13 @@ Sem anúncios. Sem cadastro.
 ![Java](https://img.shields.io/badge/Java-21-E17F53?labelColor=2B2018&style=flat-square)
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot-4.1-E17F53?labelColor=2B2018&style=flat-square)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-E17F53?labelColor=2B2018&style=flat-square)
-![Status](https://img.shields.io/badge/status-V1_local-F6DCCD?labelColor=2B2018&style=flat-square)
+![Status](https://img.shields.io/badge/status-V1_no_ar-F6DCCD?labelColor=2B2018&style=flat-square)
 
 [Como funciona](#como-funciona) · [Rodando localmente](#rodando-localmente) · [Ingestão](#ingestão) · [API](#api) · [Front](#front) · [Limitações](#limitações-conhecidas)
 
 </div>
 
-> **Status:** V1 (MVP) funcional localmente. O deploy em produção ainda não foi feito.
+> **Status:** V1 (MVP) no ar em [idiomando.com.br](https://idiomando.com.br). Daqui em diante, só correção de bug.
 
 <br>
 
