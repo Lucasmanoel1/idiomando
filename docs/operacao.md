@@ -6,7 +6,7 @@ Roteiro para colocar o site no ar numa VPS do zero, publicar versões novas, vol
 - `[PC]` roda no seu computador (PowerShell, na pasta do repositório). `[VPS]` roda na VPS, por SSH.
 - Troque os marcadores: `DOMINIO` (ex.: `idiomando.com.br`), `USUARIO` (seu usuário na VPS) e `IP_DA_VPS`.
 - Os arquivos usados aqui estão em `infra/` (compose de produção, SQL, scripts e Nginx). Na VPS, a pasta `/opt/idiomando` guarda o conteúdo dela, menos o `nginx/`.
-- Versão testada: Ubuntu Server 24.04 LTS, Nginx 1.24 (o do Ubuntu), Docker Engine com Compose v2.
+- Versão testada: Ubuntu Server 26.04 LTS, Nginx 1.28 (o do Ubuntu), Docker Engine com Compose v2.
 
 ---
 
@@ -25,7 +25,7 @@ internet -> Nginx (443, HTTPS) -> app (127.0.0.1:8080) -> db (rede interna do Co
 
 ## 2. Comprar e preparar
 
-1. **VPS:** Hostinger KVM 1 (1 vCPU, 4 GB, NVMe), Ubuntu Server 24.04 LTS, data center no Brasil se houver. Anote o IP.
+1. **VPS:** Hostinger KVM 1 (1 vCPU, 4 GB, NVMe), Ubuntu Server 26.04 LTS, data center no Brasil se houver. Anote o IP.
 2. **Domínio:** `.com.br` no Registro.br.
 3. **DNS** (no Registro.br, DNS do próprio Registro.br), TTL 300 s:
 
@@ -342,7 +342,12 @@ No navegador: `https://DOMINIO` abre com cadeado e a busca funciona.
 
 ## 10. CSP e cabeçalhos
 
-O arquivo sobe com `Content-Security-Policy-Report-Only`: o navegador só **registra** violações no console, sem bloquear.
+O `infra/nginx/idiomando.conf` é o estado final, igual ao da produção: CSP que bloqueia e HSTS de um ano. **Numa VPS nova**, logo depois do 9.4, recue os dois para o modo de teste:
+```bash
+sudo sed -i -e 's/Content-Security-Policy "/Content-Security-Policy-Report-Only "/' -e 's/max-age=31536000/max-age=300/' /etc/nginx/conf.d/idiomando.conf
+sudo nginx -t && sudo systemctl reload nginx
+```
+Com `Content-Security-Policy-Report-Only`, o navegador só **registra** violações no console, sem bloquear.
 
 1. Abra `https://DOMINIO` no Chrome ou Edge com o console aberto (F12, aba Console).
 2. Faça a sessão completa: buscar uma frase, trocar de resultado, tocar o vídeo, ligar o loop, apertar **Falar** (aceite o microfone), usar a tradução, copiar o link.
